@@ -2,14 +2,17 @@
 
 repository to practice
 
-frontend
+## cli
+- 20261031-clinode-basic: cli node with meow and pnpm
+
+## frontend
 
 - eslint-prettier-vite-config
 - theme implementacion de dark-theme
 - graphics-react  : recharts libreri & ts
 - vanilla-reactts-vite : ecommerce basic vanilla
 
-experiments
+## experiments
 
 - # patron-builder : ts express basic design pattern builder
 - mini-monorepo implementacion basica de un monorepo con api(express) web(react/vite) y package/shared(js)
