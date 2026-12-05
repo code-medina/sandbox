@@ -1,0 +1,14 @@
+# Dependencias y build
+notes/
+node_modules/
+dist/
+
+# Variables de entorno y Neon
+.env
+.env.local
+.env.*.local
+.neon
+
+# Prisma generado
+.prisma
+/src/generated/prisma

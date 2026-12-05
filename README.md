@@ -2,6 +2,9 @@
 
 repository to practice
 
+## back
+- 20261204-prisma-neon: neon postgret y prisma7 typescript conección manual
+
 ## cli
 - 20261031-clinode-basic: cli node with meow and pnpm
 
