@@ -17,6 +17,6 @@ repository to practice
 
 ## experiments
 
-- # patron-builder : ts express basic design pattern builder
+- patron-builder : ts express basic design pattern builder
 - mini-monorepo implementacion basica de un monorepo con api(express) web(react/vite) y package/shared(js)
 - mini-monorepo-ts implementacion basica de un monorepo con tsconfig en raiz y usado en api(express) , web(react ts /vite) package/shared (ts)
