@@ -1,0 +1,73 @@
+@baseUrl = http://localhost:8888
+@adminEmail = admin@comercio.com
+@adminPassword = Password123!
+@sellerEmail = vendedor@comercio.com
+@sellerPassword = Password123!
+
+### 1. Verificar estado del servidor (Health Check)
+GET {{baseUrl}}/health
+
+### 2. Registrar primer usuario (se asigna rol ADMIN automáticamente)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Gisele Admin",
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
+
+### 3. Iniciar sesión como ADMIN (guarda el token automáticamente en @loginAdmin)
+# @name loginAdmin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
+
+### Capturar token del Admin
+@adminToken = {{loginAdmin.response.body.token}}
+
+### 4. Obtener perfil actual del ADMIN (/me)
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{adminToken}}
+
+### 5. Probar ruta exclusiva de ADMIN (debe responder 200 OK)
+GET {{baseUrl}}/api/admin-only
+Authorization: Bearer {{adminToken}}
+
+### ---------------------------------------------------------
+### PRUEBAS DE ROLES (VENDEDOR / SELLER)
+### ---------------------------------------------------------
+
+### 6. Registrar un segundo usuario (se asigna rol SELLER por defecto)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Carlos Dos",
+  "email": "{{sellerEmail}}",
+  "password": "{{sellerPassword}}"
+}
+
+### 7. Iniciar sesión como VENDEDOR
+# @name loginSeller
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{sellerEmail}}",
+  "password": "{{sellerPassword}}"
+}
+
+### Capturar token del Vendedor
+@sellerToken = {{loginSeller.response.body.token}}
+
+### 8. Intentar entrar a ruta de ADMIN con token de VENDEDOR (debe responder 403 Forbidden)
+GET {{baseUrl}}/api/admin-only
+Authorization: Bearer {{sellerToken}}
+
+### 9. Intentar acceder sin token (debe responder 401 Unauthorized)
+GET {{baseUrl}}/api/auth/me
